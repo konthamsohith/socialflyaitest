@@ -3,7 +3,7 @@ import { ConnectedAccount, HealthMetric, TrendingTopic, AIAlert, Recommendation 
 export const connectedAccounts: ConnectedAccount[] = [
   {
     id: '1',
-    platform: 'linkedin',
+    platform: 'LinkedIn',
     username: 'SocialFly AI',
     followers: 12400,
     isConnected: true,
@@ -13,7 +13,7 @@ export const connectedAccounts: ConnectedAccount[] = [
   },
   {
     id: '2',
-    platform: 'instagram',
+    platform: 'Instagram',
     username: '@socialflyai',
     followers: 24800,
     isConnected: true,
@@ -23,7 +23,7 @@ export const connectedAccounts: ConnectedAccount[] = [
   },
   {
     id: '3',
-    platform: 'tiktok',
+    platform: 'TikTok',
     username: '@socialflyai',
     followers: 8200,
     isConnected: true,

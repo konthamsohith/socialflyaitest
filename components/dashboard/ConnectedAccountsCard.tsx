@@ -8,12 +8,12 @@ interface ConnectedAccountsCardProps {
 }
 
 const platformSvgs: Record<string, string> = {
-  linkedin: '/assets/applogos/linkedin1.1.svg',
-  instagram: '/assets/applogos/instagram1.1.svg',
-  tiktok: '/assets/dashboard_icons/tiktok.svg', // Placeholder
-  facebook: '/assets/dashboard_icons/facebook.svg', // Placeholder
-  twitter: '/assets/dashboard_icons/twitter.svg', // Placeholder
-  youtube: '/assets/dashboard_icons/youtube.svg', // Placeholder
+  linkedin: '/assets/applogos/linkedin.svg',
+  instagram: '/assets/applogos/instagram.svg',
+  tiktok: '/assets/applogos/tiktok.svg',
+  facebook: '/assets/applogos/facebook.svg',
+  twitter: '/assets/applogos/twitter.svg',
+  youtube: '/assets/applogos/youtube.svg',
 };
 
 export default function ConnectedAccountsCard({ accounts }: ConnectedAccountsCardProps) {
@@ -49,10 +49,10 @@ export default function ConnectedAccountsCard({ accounts }: ConnectedAccountsCar
             
             <div className="text-right">
               <p className="text-xs font-bold text-emerald-600">
-                {account.platform === 'linkedin' ? '+1.2k' : '+458'}
+                {account.platform === 'LinkedIn' ? '+1.2k' : '+458'}
               </p>
               <p className="text-[9px] text-slate-400 font-medium whitespace-nowrap">
-                {account.platform === 'linkedin' ? 'New Reach' : 'Engagement'}
+                {account.platform === 'LinkedIn' ? 'New Reach' : 'Engagement'}
               </p>
             </div>
           </div>

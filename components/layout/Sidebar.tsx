@@ -38,7 +38,9 @@ export default function Sidebar() {
       <nav className="flex-1 px-3 overflow-y-auto">
         <ul className="space-y-1">
           {navigationItems.map((item) => {
-            const isActive = pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href));
+            const isActive = pathname === item.href || 
+                           (item.href !== '/dashboard' && pathname.startsWith(item.href)) ||
+                           (item.href === '/dashboard' && (pathname === '/dashboard' || pathname === '/connections' || pathname === '/suggestions'));
             
             return (
               <li key={item.href}>

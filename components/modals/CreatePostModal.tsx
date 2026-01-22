@@ -13,8 +13,8 @@ export default function CreatePostModal() {
   const [publishNow, setPublishNow] = useState(false);
 
   const platforms = [
-    { id: 'instagram', name: 'Instagram', logo: '/assets/applogos/instagram1.1.svg' },
-    { id: 'linkedin', name: 'LinkedIn', logo: '/assets/applogos/linkedin1.1.svg' },
+    { id: 'instagram', name: 'Instagram', logo: '/assets/applogos/instagram.svg' },
+    { id: 'linkedin', name: 'LinkedIn', logo: '/assets/applogos/linkedin.svg' },
     { id: 'twitter', name: 'X (Twitter)', logo: '/assets/applogos/x.svg' },
     { id: 'facebook', name: 'Facebook', logo: '/assets/applogos/facebook.svg' },
   ];

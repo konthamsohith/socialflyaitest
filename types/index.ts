@@ -1,6 +1,6 @@
 export interface ConnectedAccount {
   id: string;
-  platform: 'linkedin' | 'instagram' | 'tiktok' | 'facebook' | 'twitter' | 'youtube';
+  platform: 'LinkedIn' | 'Instagram' | 'TikTok' | 'Facebook' | 'X (Twitter)' | 'YouTube';
   username: string;
   followers: number;
   isConnected: boolean;
