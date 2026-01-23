@@ -20,7 +20,7 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <div className="w-64 h-screen bg-white border-r border-slate-200 fixed left-0 top-0 flex flex-col">
+    <div className="w-64 h-screen bg-white fixed left-0 top-0 flex flex-col">
       {/* Logo */}
       <div className="h-20 flex items-center px-6">
         <div className="w-40 h-[39px] relative">
@@ -60,7 +60,7 @@ export default function Sidebar() {
                       alt={item.label}
                       width={24}
                       height={24}
-                      className={isActive ? '' : 'opacity-70 grayscale'}
+                      className={isActive ? '[filter:brightness(0)_invert(52%)_sepia(90%)_saturate(1352%)_hue-rotate(114deg)_brightness(101%)_contrast(101%)]' : 'opacity-70 grayscale'}
                     />
                   </div>
                   <span className={`text-sm font-medium ${isActive ? 'text-primary' : 'text-slate-500'}`}>

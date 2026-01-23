@@ -1,108 +1,125 @@
 'use client';
 
+import Image from 'next/image';
+
 interface ConnectAccountModalProps {
-  platform: string;
+  platform: {
+    id: string;
+    name: string;
+    logo: string;
+  };
   onClose: () => void;
-  onConnect: () => void;
+  onConfirm: () => void;
 }
 
-export default function ConnectAccountModal({ platform, onClose, onConnect }: ConnectAccountModalProps) {
-  const platformData: Record<string, { name: string; color: string; icon: string }> = {
-    facebook: { name: 'Facebook', color: 'from-blue-500 to-blue-600', icon: 'facebook' },
-    instagram: { name: 'Instagram', color: 'from-pink-500 to-purple-600', icon: 'photo_camera' },
-    twitter: { name: 'X (Twitter)', color: 'from-slate-700 to-slate-900', icon: 'tag' },
-    linkedin: { name: 'LinkedIn', color: 'from-blue-600 to-blue-700', icon: 'business' },
-    youtube: { name: 'YouTube', color: 'from-red-600 to-red-700', icon: 'play_circle' },
-    tiktok: { name: 'TikTok', color: 'from-slate-900 to-slate-700', icon: 'music_note' },
-  };
-
-  const data = platformData[platform] || platformData.facebook;
-
-  const permissions = [
-    { icon: 'account_circle', text: 'Read your profile data and basic information' },
-    { icon: 'post_add', text: 'Post content on your behalf' },
-    { icon: 'analytics', text: 'Access analytics and engagement metrics' },
-  ];
-
+export default function ConnectAccountModal({ platform, onClose, onConfirm }: ConnectAccountModalProps) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
-        {/* Header */}
-        <div className="relative p-6 bg-gradient-to-br from-slate-50 to-slate-100">
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 p-2 hover:bg-white rounded-lg transition-colors"
-          >
-            <span className="material-icons text-slate-600">close</span>
-          </button>
-
-          <h2 className="text-2xl font-bold text-slate-900 mb-2">Connect Account</h2>
-          <p className="text-slate-600">Authorize SocialFly AI to access your {data.name} account</p>
-        </div>
-
-        {/* Content */}
-        <div className="p-6">
-          {/* Platform Connection Visual */}
-          <div className="flex items-center justify-center gap-6 mb-8 py-6">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-emerald-600 flex items-center justify-center shadow-lg">
-              <span className="text-2xl font-extrabold text-white">SF</span>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+      <div className="bg-white rounded-[32px] shadow-2xl w-full max-w-[480px] overflow-hidden animate-in fade-in zoom-in duration-300">
+        {/* Unified Header & Info Container */}
+        <div className="px-8 pt-6 pb-4 flex flex-col items-center text-center bg-[#F8FAFC] border-b border-slate-100">
+          {/* Dual Icons with Sync */}
+          <div className="flex items-center gap-6 mb-4">
+            {/* Socialflyai Icon Container */}
+            <div className="w-20 h-20 rounded-[20px] bg-black flex items-center justify-center p-4 shadow-lg overflow-hidden">
+              <Image
+                src="/assets/socialflyai_logo/socailflylogosmall.png"
+                alt="Socialflyai"
+                width={38}
+                height={38}
+                className="object-contain"
+              />
             </div>
-            <div className="flex flex-col items-center">
-              <span className="material-icons text-primary text-3xl mb-1">sync_alt</span>
-              <span className="text-xs font-semibold text-primary bg-primary/10 px-2 py-1 rounded">
-                Secure Link
-              </span>
-            </div>
-            <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${data.color} flex items-center justify-center shadow-lg`}>
-              <span className="material-icons text-white text-3xl">{data.icon}</span>
-            </div>
-          </div>
 
-          {/* Permissions */}
-          <div className="mb-6">
-            <h3 className="text-sm font-bold text-slate-900 mb-3">
-              SocialFly AI will be able to:
-            </h3>
-            <div className="space-y-3">
-              {permissions.map((permission, index) => (
-                <div key={index} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <span className="material-icons text-green-600 text-sm">check</span>
-                  </div>
-                  <p className="text-sm text-slate-700">{permission.text}</p>
-                </div>
-              ))}
+            {/* Sync Indicator */}
+            <div className="flex flex-col items-center gap-2 opacity-30">
+              <img src="/assets/dashboard_icons/ant-design_swap-outlined.svg" alt="Secure Link" className="w-5 h-5" />
+              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Secure Link</span>
             </div>
-          </div>
 
-          {/* Security Info */}
-          <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl mb-6">
-            <div className="flex items-start gap-3">
-              <span className="material-icons text-blue-600 text-xl">shield</span>
-              <div>
-                <h4 className="text-sm font-semibold text-blue-900 mb-1">
-                  Your data is secure
-                </h4>
-                <p className="text-xs text-blue-800">
-                  All connections are encrypted with 256-bit AES encryption. We never store your password.
-                </p>
+            {/* Platform Icon Container */}
+            <div className="w-20 h-20 flex items-center justify-center p-1">
+              <div className="w-full h-full relative">
+                <Image
+                  src={platform.logo}
+                  alt={platform.name}
+                  fill
+                  className="object-contain"
+                />
               </div>
             </div>
           </div>
 
+          <h2 className="text-xl font-bold text-slate-900 mb-1">Authenticate {platform.name}</h2>
+          <p className="text-xs text-slate-500 max-w-sm">
+            Grant Socialflyai permission to manage your account.
+          </p>
+        </div>
+
+        {/* Content Section */}
+        <div className="px-8 pb-5">
+          <div className="my-4">
+            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.15em] mb-3">Requested Permissions</p>
+            <ul className="space-y-3">
+              <li className="flex items-start gap-4">
+                <div className="mt-0.5 w-5 h-5 rounded-full bg-[#0BE27D] flex items-center justify-center flex-shrink-0">
+                  <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="4" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-slate-800">Read profile data</p>
+                  <p className="text-xs text-slate-500">Access your name, profile photo, and basic information.</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-4">
+                <div className="mt-0.5 w-5 h-5 rounded-full bg-[#0BE27D] flex items-center justify-center flex-shrink-0">
+                  <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="4" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-slate-800">Post content on your behalf</p>
+                  <p className="text-xs text-slate-500">Schedule and publish posts directly to your timeline.</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-4">
+                <div className="mt-0.5 w-5 h-5 rounded-full bg-[#0BE27D] flex items-center justify-center flex-shrink-0">
+                  <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="4" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-slate-800">Access analytics</p>
+                  <p className="text-xs text-slate-500">Retrieve post performance data and engagement metrics.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          {/* Security Info Card */}
+          <div className="bg-[#F8FAFC] rounded-2xl p-4 border border-slate-100 flex gap-4 mb-5">
+            <div className="w-10 h-10 rounded-xl bg-white border border-slate-100 flex items-center justify-center shadow-sm flex-shrink-0">
+              <img src="/assets/inappicons/security_privacy.svg" alt="Security" className="w-5 h-5" />
+            </div>
+            <p className="text-[10px] leading-relaxed text-slate-500">
+              <span className="font-bold text-slate-700">Safe & Secure:</span> Socialflyai uses 256-bit AES encryption to protect your data. We strictly follow platform policies and <span className="font-bold">never</span> post anything without your explicit schedule.
+            </p>
+          </div>
+
           {/* Actions */}
-          <div className="flex gap-3">
+          <div className="flex items-center gap-3">
             <button
-              onClick={onClose}
-              className="flex-1 px-6 py-3 border-2 border-slate-200 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              onClick={onConnect}
-              className={`flex-1 px-6 py-3 bg-gradient-to-br ${data.color} text-white font-semibold rounded-xl hover:shadow-lg transition-all`}
+              onClick={onConfirm}
+              className="flex-1 bg-[#0BE27D] hover:bg-[#09c46d] text-white py-3 rounded-xl text-sm font-bold transition-all active:scale-[0.98]"
             >
               Authorize & Connect
+            </button>
+            <button
+              onClick={onClose}
+              className="px-8 py-3 text-sm font-bold text-slate-500 hover:text-slate-800 transition-colors"
+            >
+              Cancel
             </button>
           </div>
         </div>
@@ -110,3 +127,4 @@ export default function ConnectAccountModal({ platform, onClose, onConnect }: Co
     </div>
   );
 }
+

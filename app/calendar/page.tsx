@@ -84,37 +84,16 @@ export default function CalendarPage() {
             <div className="flex flex-col h-[calc(100vh-64px)] bg-white">
 
                 {/* Top Toolbar */}
-                <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+                <div className="flex items-center justify-between px-6 py-4">
                     <div className="flex items-center gap-6">
-                        {/* Brand Selector */}
-                        <div className="relative">
-                            <button className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-200 transition-colors">
-                                <span className="material-icons text-blue-600 text-lg">public</span>
-                                {selectedBrand}
-                                <span className="material-icons text-base">expand_more</span>
-                            </button>
-                        </div>
-
-                        {/* Search */}
-                        <div className="relative w-64">
-                            <span className="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
-                            <input
-                                type="text"
-                                placeholder="Search posts..."
-                                className="w-full pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-lg text-sm text-slate-700 placeholder:text-slate-400 focus:ring-2 focus:ring-[#0be27d]/20 outline-none"
-                            />
-                        </div>
-                    </div>
-
-                    <div className="flex items-center gap-4">
                         <div className="flex bg-slate-100 p-1 rounded-lg">
                             {['Week', 'Month', 'Day'].map((v) => (
                                 <button
                                     key={v}
                                     onClick={() => setView(v)}
                                     className={`px-4 py-1.5 text-xs font-bold rounded-md transition-all ${view === v
-                                            ? 'bg-white text-slate-900 shadow-sm'
-                                            : 'text-slate-500 hover:text-slate-700'
+                                        ? 'bg-white text-slate-900 shadow-sm'
+                                        : 'text-slate-500 hover:text-slate-700'
                                         }`}
                                 >
                                     {v}
@@ -123,22 +102,24 @@ export default function CalendarPage() {
                         </div>
 
                         <button className="flex items-center gap-1 text-slate-500 text-xs font-bold hover:text-slate-700">
-                            <span className="material-icons text-base">filter_list</span> Filters
+                            <img src="/assets/dashboard_icons/filter_list.svg" alt="Filters" className="w-5 h-5" /> Filters
                         </button>
 
                         <button className="flex items-center gap-1 text-slate-500 text-xs font-bold hover:text-slate-700">
-                            <span className="material-icons text-base">schedule</span> UTC -05:00
-                            <span className="material-icons text-base">expand_more</span>
+                            <img src="/assets/dashboard_icons/schedule.svg" alt="TimeZone" className="w-5 h-5" /> TimeZone
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="opacity-60">
+                                <path d="M6 9l6 6 6-6" />
+                            </svg>
                         </button>
+                    </div>
 
-                        <div className="h-6 w-px bg-slate-200 mx-2"></div>
-
-                        <button className="px-4 py-2 bg-[#0be27d] hover:bg-[#09c46d] text-white rounded-lg text-sm font-bold transition-colors shadow-sm shadow-emerald-200">
-                            Publish Now
-                        </button>
-                        <button className="flex items-center gap-2 px-4 py-2 bg-black hover:bg-slate-800 text-white rounded-lg text-sm font-bold transition-colors">
-                            <span className="material-icons text-sm">edit_square</span>
+                    <div className="flex items-center gap-4">
+                        <button className="flex items-center gap-2 px-4 py-2 bg-[#0be27d] hover:bg-[#09c46d] text-white rounded-lg text-sm font-bold transition-colors shadow-sm shadow-emerald-200">
+                            <img src="/assets/dashboard_icons/mdi_post-it-note-edit.svg" alt="Edit" className="w-4 h-4" />
                             Create Post
+                        </button>
+                        <button className="px-4 py-2 bg-black hover:bg-slate-800 text-white rounded-lg text-sm font-bold transition-colors">
+                            Publish Now
                         </button>
                     </div>
                 </div>
@@ -146,7 +127,7 @@ export default function CalendarPage() {
                 <div className="flex flex-1 overflow-hidden">
 
                     {/* LEFT QUEUE SIDEBAR */}
-                    <div className="w-80 bg-slate-50/50 border-r border-slate-200 flex flex-col overflow-y-auto">
+                    <div className="w-80 bg-slate-50/50 flex flex-col overflow-y-auto">
                         <div className="p-6">
                             <div className="flex items-center justify-between mb-6">
                                 <h2 className="text-lg font-bold text-slate-900">Queue</h2>
@@ -188,7 +169,7 @@ export default function CalendarPage() {
                                             <div className="flex items-center justify-between">
                                                 <span className="bg-slate-100 text-slate-500 text-[10px] font-bold px-2 py-0.5 rounded">Draft</span>
                                                 <button className="text-slate-300 hover:text-slate-500">
-                                                    <span className="material-icons text-base">more_horiz</span>
+                                                    <img src="/assets/dashboard_icons/more_horiz.svg" alt="More" className="w-5 h-5" />
                                                 </button>
                                             </div>
                                             <p className="text-xs font-medium text-slate-600 mt-2 truncate group-hover:text-slate-900">{draft.title}</p>
