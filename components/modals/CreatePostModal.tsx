@@ -51,11 +51,11 @@ export default function CreatePostModal() {
             className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
           >
             <span className="inline-flex items-center justify-center w-6 h-6 cursor-pointer">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
-    <line x1="18" y1="6" x2="6" y2="18" />
-    <line x1="6" y1="6" x2="18" y2="18" />
-  </svg>
-</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </span>
           </button>
         </div>
 
@@ -71,15 +71,14 @@ export default function CreatePostModal() {
                 <button
                   key={platform.id}
                   onClick={() => togglePlatform(platform.id)}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-lg border-2 transition-all ${
-                    selectedPlatforms.includes(platform.id)
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-lg border-2 transition-all ${selectedPlatforms.includes(platform.id)
                       ? 'border-primary bg-primary/5'
                       : 'border-slate-200 hover:border-slate-300 bg-white'
-                  }`}
+                    }`}
                 >
                   <div className="w-5 h-5 relative flex-shrink-0">
-                    <Image 
-                      src={platform.logo} 
+                    <Image
+                      src={platform.logo}
                       alt={platform.name}
                       fill
                       className="object-contain"
@@ -87,10 +86,10 @@ export default function CreatePostModal() {
                   </div>
                   <span className="text-sm font-medium text-slate-900">{platform.name}</span>
                   {selectedPlatforms.includes(platform.id) && (
-                    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500">
-                        <svg className="w-3 h-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
+                    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#0BE27D]">
+                      <svg className="w-3 h-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
                     </span>
                   )}
                 </button>
@@ -107,17 +106,17 @@ export default function CreatePostModal() {
               </label>
               <div className="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center hover:border-primary hover:bg-primary/5 transition-all cursor-pointer flex flex-col items-center justify-center h-64">
                 <div className="w-10 h-10 mb-3 relative">
-                  <Image 
-                    src="/assets/inappicons/upload.svg" 
-                    alt="Upload" 
-                    fill 
+                  <Image
+                    src="/assets/inappicons/upload.svg"
+                    alt="Upload"
+                    fill
                     className="object-contain"
                   />
                 </div>
                 <p className="text-sm font-semibold text-slate-900 mb-1">
                   Drag & drop files here
                 </p>
-                <p className="text-xs text-slate-500 mb-3">Support: JPG, PNG, MP4 up to 50MB<br/>Recommended size 1080x1080px</p>
+                <p className="text-xs text-slate-500 mb-3">Support: JPG, PNG, MP4 up to 50MB<br />Recommended size 1080x1080px</p>
                 <button className="px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors">
                   Browse Files
                 </button>
@@ -136,7 +135,7 @@ export default function CreatePostModal() {
                 placeholder="Excited to share our latest breakthroughs in sustainable packaging! 🌱 Our team has been working tirelessly to push the boundaries of what's possible. Check out the link in bio for the full report. #Sustainability #TechInnovation #GreenFuture"
                 className="w-full h-[255px] p-6 border border-slate-300 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm text-slate-700 leading-relaxed"
               />
-              
+
               {/* Action Icons */}
               {/* Removed duplicate action icons row below textarea to match Figma design */}
             </div>
@@ -144,13 +143,13 @@ export default function CreatePostModal() {
 
           {/* AI + Action Icons Row */}
           <div className="mb-6 flex items-center gap-4 w-full">
-            <div className="flex-shrink-0 p-1" style={{width: '50%'}}>
+            <div className="flex-shrink-0 p-1" style={{ width: '50%' }}>
               <button className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-primary hover:bg-primary/90 text-white text-sm font-semibold rounded-xl transition-all">
                 <div className="w-5 h-5 relative">
-                  <Image 
-                    src="/assets/inappicons/ai_generate.svg" 
-                    alt="AI Generate" 
-                    fill 
+                  <Image
+                    src="/assets/inappicons/ai_generate.svg"
+                    alt="AI Generate"
+                    fill
                     className="object-contain"
                   />
                 </div>
@@ -158,7 +157,7 @@ export default function CreatePostModal() {
                 <span className="text-xs opacity-80">(Prompt-to-post feature)</span>
               </button>
             </div>
-            <div className="flex items-center gap-2 flex-shrink-0" style={{width: '20%'}}>
+            <div className="flex items-center gap-2 flex-shrink-0" style={{ width: '20%' }}>
               <button className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Emoji">
                 <span className="inline-flex items-center justify-center w-6 h-6 text-slate-400">
                   <svg className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" y1="9" x2="9.01" y2="9" /><line x1="15" y1="9" x2="15.01" y2="9" /></svg>
@@ -187,8 +186,8 @@ export default function CreatePostModal() {
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
                 <label className="relative inline-flex items-center cursor-pointer">
-                  <input 
-                    type="checkbox" 
+                  <input
+                    type="checkbox"
                     checked={publishNow}
                     onChange={(e) => setPublishNow(e.target.checked)}
                     className="sr-only peer"
@@ -258,10 +257,10 @@ export default function CreatePostModal() {
             className="flex items-center gap-2 px-6 py-2.5 bg-primary hover:bg-primary/90 text-white font-semibold rounded-lg transition-colors"
           >
             <div className="w-4 h-4 relative">
-              <Image 
-                src="/assets/inappicons/schedule_post.svg" 
-                alt="Schedule" 
-                fill 
+              <Image
+                src="/assets/inappicons/schedule_post.svg"
+                alt="Schedule"
+                fill
                 className="object-contain"
               />
             </div>

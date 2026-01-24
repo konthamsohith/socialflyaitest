@@ -22,23 +22,19 @@ function DashboardContent() {
       <div className="p-8 space-y-6">
         {/* Top Section */}
         <div className="flex justify-between items-center mb-2">
-           <div>
-              <h1 className="text-2xl font-bold text-slate-900">Dashboard Home</h1>
-              <p className="text-sm text-slate-500">Welcome back, Alex. Here's what's happening today.</p>
-           </div>
-           
-           <Link 
-             href="?modal=create-post" 
-             scroll={false}
-             className="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-lg text-xs font-bold flex items-center gap-2 shadow-sm transition-colors"
-           >
-             <span className="flex items-center justify-center w-5 h-5 rounded-full bg-white text-emerald-500 text-lg">
-              <span className="material-icons">
-                +
-              </span>
-              </span>
-             New Post
-           </Link>
+          <div>
+            <h1 className="text-2xl font-bold text-slate-900">Dashboard Home</h1>
+            <p className="text-sm text-slate-500">Welcome back, Alex. Here's what's happening today.</p>
+          </div>
+
+          <Link
+            href="?modal=create-post"
+            scroll={false}
+            className="bg-[#0BE27D] hover:bg-[#09c46d] text-white px-4 py-2.5 rounded-lg text-xs font-bold flex items-center gap-2 shadow-sm transition-colors"
+          >
+            <img src="/assets/dashboard_icons/add icon.svg" alt="Add" className="w-5 h-5" />
+            New Post
+          </Link>
         </div>
 
         {/* Grid Layout */}
@@ -54,7 +50,7 @@ function DashboardContent() {
             <RecommendationsFeedCard recommendations={recommendations} />
           </div>
           <div className="lg:col-span-1">
-             <AIAlertsCard alerts={aiAlerts} />
+            <AIAlertsCard alerts={aiAlerts} />
           </div>
         </div>
       </div>
