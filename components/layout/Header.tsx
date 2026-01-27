@@ -16,31 +16,31 @@ export default function Header({ title = 'Dashboard' }: HeaderProps) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   return (
-    <header className="h-20 bg-white border-b border-slate-200 fixed top-0 right-0 left-64 z-10 font-inter">
+    <header className="h-20 bg-white fixed top-0 right-0 left-64 z-10 font-inter">
       <div className="h-full px-8 flex items-center justify-between gap-6">
-        
+
         {/* Left Section: Account Selector (Brand) - now dominant on left */}
         <div className="w-64">
-             <button className="flex items-center gap-3 px-1 py-2 bg-transparent hover:bg-slate-50 rounded-xl transition-colors text-left group">
-                <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white flex-shrink-0">
-                    <span className="font-bold text-sm">MB</span>
-                </div>
-                <div className="flex-1 min-w-0">
-                    <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-wide">Workspace</p>
-                    <p className="text-sm font-bold text-slate-900 truncate">My Brand</p>
-                </div>
-                
-            </button>
+          <button className="flex items-center gap-3 px-1 py-2 bg-transparent hover:bg-slate-50 rounded-xl transition-colors text-left group">
+            <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white flex-shrink-0">
+              <span className="font-bold text-sm">MB</span>
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-wide">Workspace</p>
+              <p className="text-sm font-bold text-slate-900 truncate">My Brand</p>
+            </div>
+
+          </button>
         </div>
 
         {/* Center Section: Search */}
         <div className="flex-1 max-w-xl">
           <div className="relative">
             <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
-               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M21 21L16.65 16.65" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-               </svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M21 21L16.65 16.65" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </div>
             <input
               type="text"

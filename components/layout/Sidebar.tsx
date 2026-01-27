@@ -22,17 +22,17 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <div className="w-64 h-screen bg-white border-r border-slate-200 fixed left-0 top-0 flex flex-col">
+    <div className="w-64 h-screen bg-white fixed left-0 top-0 flex flex-col">
       {/* Logo */}
       <div className="h-20 flex items-center px-6">
         <div className="w-40 h-[39px] relative">
-             <Image
-                src="/assets/socialflyai_logo/logo.svg"
-                alt="SocialFly AI"
-                fill
-                className="object-contain object-left"
-                priority
-             />
+          <Image
+            src="/assets/socialflyai_logo/logo.svg"
+            alt="SocialFly AI"
+            fill
+            className="object-contain object-left"
+            priority
+          />
         </div>
       </div>
 
@@ -40,29 +40,29 @@ export default function Sidebar() {
       <nav className="flex-1 px-3 overflow-y-auto">
         <ul className="space-y-1">
           {navigationItems.map((item) => {
-            const isActive = pathname === item.href || 
-                           (item.href !== '/dashboard' && pathname.startsWith(item.href)) ||
-                           (item.href === '/dashboard' && (pathname === '/dashboard' || pathname === '/connections' || pathname === '/suggestions'));
-            
+            const isActive = pathname === item.href ||
+              (item.href !== '/dashboard' && pathname.startsWith(item.href)) ||
+              (item.href === '/dashboard' && (pathname === '/dashboard' || pathname === '/connections' || pathname === '/suggestions'));
+
             return (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   className={`
                     flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all
-                    ${isActive 
-                      ? 'bg-emerald-50' 
+                    ${isActive
+                      ? 'bg-emerald-50'
                       : 'hover:bg-slate-50'
                     }
                   `}
                 >
                   <div className="w-5 h-5 relative flex items-center justify-center">
-                    <Image 
-                        src={`/assets/dashboard_icons/${item.icon}`}
-                        alt={item.label}
-                        width={24}
-                        height={24}
-                        className={isActive ? '' : 'opacity-70 grayscale'}
+                    <Image
+                      src={`/assets/dashboard_icons/${item.icon}`}
+                      alt={item.label}
+                      width={24}
+                      height={24}
+                      className={isActive ? '[filter:brightness(0)_invert(52%)_sepia(90%)_saturate(1352%)_hue-rotate(114deg)_brightness(101%)_contrast(101%)]' : 'opacity-70 grayscale'}
                     />
                   </div>
                   <span className={`text-sm font-medium ${isActive ? 'text-primary' : 'text-slate-500'}`}>
