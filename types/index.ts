@@ -41,3 +41,13 @@ export interface Recommendation {
   engagement?: string;
   priority?: 'high' | 'medium' | 'low';
 }
+
+export interface Notification {
+  id: string;
+  type: 'message' | 'analytics' | 'workflow';
+  title: string;
+  description: string;
+  timeAgo: string;
+  read: boolean;
+  category: 'Engagement' | 'Analytics' | 'Workflow';
+}

@@ -1,8 +1,10 @@
 'use client';
 
+import { useState, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import SidebarProfilePopup from './SidebarProfilePopup';
 
 const navigationItems = [
   { icon: 'home.svg', label: 'Home', href: '/dashboard' },
@@ -74,30 +76,47 @@ export default function Sidebar() {
       </nav>
 
       {/* User Profile Card */}
-      <div className="p-4">
-        <div className="flex items-center gap-3 p-3 rounded-xl bg-primary hover:bg-primary-dark cursor-pointer transition-colors text-white">
-          <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
-            {/* Avatar Image Placeholder */}
-            <div className="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
-              <Image
-                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=faces"
-                alt="Alex Rivera"
-                width={32}
-                height={32}
-              />
-            </div>
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-xs font-bold truncate">Alex Rivera</p>
-            <p className="text-[10px] text-white/90 truncate">Workspace Admin</p>
-          </div>
-          {/* Three dots menu */}
-          <button className="text-white/80 hover:text-white transition-colors">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
-            </svg>
-          </button>
+      <UserProfileSection />
+    </div>
+  );
+}
+
+function UserProfileSection() {
+  const [isOpen, setIsOpen] = useState(false);
+  const triggerRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div className="p-4 relative" ref={triggerRef}>
+      <SidebarProfilePopup 
+        isOpen={isOpen} 
+        onClose={() => setIsOpen(false)} 
+        triggerRef={triggerRef}
+      />
+      <div 
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center gap-3 p-3 rounded-xl bg-primary hover:bg-primary-dark cursor-pointer transition-colors text-white relative z-10"
+      >
+        <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+             {/* Avatar Image Placeholder */}
+             <div className="w-8 h-8 rounded-full bg-slate-200 overflow-hidden relative">
+                <Image
+                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=faces"
+                    alt="Alex Rivera"
+                    width={32}
+                    height={32}
+                />
+             </div>
         </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-xs font-bold truncate">Alex Rivera</p>
+          <p className="text-[10px] text-white/90 truncate">Workspace Admin</p>
+        </div>
+        {/* Three dots menu */}
+        <button className="text-white/80 hover:text-white transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+             <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+          </svg>
+        </button>
       </div>
     </div>
   );
