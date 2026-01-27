@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface ProfilePopupProps {
   isOpen: boolean;
@@ -79,8 +80,10 @@ export default function ProfilePopup({ isOpen, onClose }: ProfilePopupProps) {
       {/* Menu Items */}
       <div className="p-2 space-y-1">
         {menuItems.map((item) => (
-          <button
+          <Link
             key={item.label}
+            href={item.href}
+            onClick={onClose}
             className={`
                 w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors group
                 ${item.isDanger ? 'hover:bg-red-50' : 'hover:bg-slate-50'}
@@ -103,7 +106,7 @@ export default function ProfilePopup({ isOpen, onClose }: ProfilePopupProps) {
             `}>
                 {item.label}
             </span>
-          </button>
+          </Link>
         ))}
       </div>
     </div>
