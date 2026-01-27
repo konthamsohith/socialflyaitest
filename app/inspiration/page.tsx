@@ -2,6 +2,7 @@
 
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { useState } from 'react';
+import Image from 'next/image';
 
 // Mock Data for Feed
 const feedItems = [
@@ -38,7 +39,7 @@ const feedItems = [
         stats: {
             likes: '12.1k',
             comments: '45',
-            shares: null
+            shares: '850'
         }
     },
     {
@@ -55,8 +56,8 @@ const feedItems = [
         description: 'A thread on organic growth strategies and building a community from scratch.',
         stats: {
             likes: '8,402',
-            comments: '1,210', // Reposts in UI but using comment icon for now or specific
-            shares: null
+            comments: '1,210',
+            shares: '2.4k'
         }
     }
 ];
@@ -69,96 +70,182 @@ export default function InspirationPage() {
             <div className="flex flex-col min-h-screen bg-slate-50">
 
                 {/* Top Sub-Navigation */}
-                <div className="sticky top-16 z-10 bg-white border-b border-slate-200 px-8 py-4 flex items-center justify-between">
+                <div className="sticky top-16 z-10 bg-white px-8 py-4 flex items-center justify-between">
                     <div className="flex items-center gap-8">
                         {['Preferences', 'Competitors', 'Hashtags'].map((tab) => (
                             <button
                                 key={tab}
                                 onClick={() => setActiveTab(tab)}
                                 className={`flex items-center gap-2 text-sm font-bold transition-colors ${activeTab === tab
-                                        ? 'text-[#0be27d]'
-                                        : 'text-slate-400 hover:text-slate-600'
+                                    ? 'text-[#0be27d]'
+                                    : 'text-slate-400 hover:text-slate-600'
                                     }`}
                             >
-                                {tab === 'Preferences' && <span className="material-icons text-lg">tune</span>}
-                                {tab === 'Competitors' && <span className="material-icons text-lg">people</span>}
-                                {tab === 'Hashtags' && <span className="material-icons text-lg">tag</span>}
+                                {tab === 'Preferences' && (
+                                    <Image
+                                        src="/assets/Inspiration icons/material-symbols_tune.svg"
+                                        alt="tune"
+                                        width={18}
+                                        height={18}
+                                        className={activeTab === tab ? '[filter:brightness(0)_invert(52%)_sepia(90%)_saturate(1352%)_hue-rotate(114deg)_brightness(101%)_contrast(101%)]' : 'opacity-70 grayscale'}
+                                    />
+                                )}
+                                {tab === 'Competitors' && (
+                                    <Image
+                                        src="/assets/Inspiration icons/fa6-solid_users.svg"
+                                        alt="people"
+                                        width={18}
+                                        height={18}
+                                        className={activeTab === tab ? '[filter:brightness(0)_invert(52%)_sepia(90%)_saturate(1352%)_hue-rotate(114deg)_brightness(101%)_contrast(101%)]' : 'opacity-70 grayscale'}
+                                    />
+                                )}
+                                {tab === 'Hashtags' && (
+                                    <Image
+                                        src="/assets/Inspiration icons/ic_twotone-tag.svg"
+                                        alt="Hashtags"
+                                        width={18}
+                                        height={18}
+                                        className={activeTab === tab ? '[filter:brightness(0)_invert(52%)_sepia(90%)_saturate(1352%)_hue-rotate(114deg)_brightness(101%)_contrast(101%)]' : 'opacity-70 grayscale'}
+                                    />
+                                )}
                                 {tab}
                             </button>
                         ))}
                     </div>
 
                     <button className="flex items-center gap-2 px-4 py-2 bg-[#0be27d] hover:bg-[#09c46d] text-white rounded-lg text-sm font-bold transition-colors shadow-sm shadow-emerald-200">
-                        <span className="material-icons text-lg">bookmark</span>
+                        <Image
+                            src="/assets/Inspiration icons/material-symbols_bookmark.svg"
+                            alt="bookmark"
+                            width={18}
+                            height={18}
+                            className="brightness-0 invert"
+                        />
                         Save Idea
                     </button>
                 </div>
 
-                <div className="flex-1 max-w-7xl mx-auto w-full p-8 flex gap-8 items-start">
+                <div className="flex-1 max-w-7xl mx-auto w-full flex items-start">
 
                     {/* LEFT SIDEBAR - FILTERS */}
-                    <div className="w-72 flex-shrink-0 space-y-8">
+                    <div className="w-72 flex-shrink-0">
+                        <div className="bg-white p-6 space-y-8">
+                            {/* Content Tone */}
+                            <section>
+                                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Content Tone</h3>
+                                <div className="relative">
+                                    <select className="w-full appearance-none bg-slate-100 border-none rounded-lg py-2.5 px-4 text-sm font-medium text-slate-700 cursor-pointer hover:bg-slate-200 transition-colors focus:ring-2 focus:ring-[#0be27d]/20 outline-none">
+                                        <option>Corporate & Professional</option>
+                                        <option>Casual & Friendly</option>
+                                        <option>Humorous & Witty</option>
+                                    </select>
+                                    <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                                        <Image
+                                            src="/assets/Inspiration icons/ic_baseline-expand-more.svg"
+                                            alt="more"
+                                            width={18}
+                                            height={18}
+                                            className="opacity-40"
+                                        />
+                                    </div>
+                                </div>
+                                <p className="mt-2 text-[10px] text-slate-400">This affects the AI-generated remix style.</p>
+                            </section>
 
-                        {/* Content Tone */}
-                        <section>
-                            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Content Tone</h3>
-                            <div className="relative">
-                                <select className="w-full appearance-none bg-slate-100 border-none rounded-lg py-2.5 px-4 text-sm font-medium text-slate-700 cursor-pointer hover:bg-slate-200 transition-colors focus:ring-2 focus:ring-[#0be27d]/20 outline-none">
-                                    <option>Corporate & Professional</option>
-                                    <option>Casual & Friendly</option>
-                                    <option>Humorous & Witty</option>
-                                </select>
-                                <span className="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-lg">
-                                    expand_more
-                                </span>
-                            </div>
-                            <p className="mt-2 text-[10px] text-slate-400">This affects the AI-generated remix style.</p>
-                        </section>
-
-                        {/* Focus Topics */}
-                        <section>
-                            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Focus Topics</h3>
-                            <div className="flex flex-wrap gap-2">
-                                {['AI Technology', 'SaaS Growth', 'Productivity', 'Marketing Tips', 'Remote Work'].map((topic) => (
-                                    <span key={topic} className={`px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors ${topic === 'AI Technology' || topic === 'Productivity'
+                            {/* Focus Topics */}
+                            <section>
+                                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Focus Topics</h3>
+                                <div className="flex flex-wrap gap-2">
+                                    {['AI Technology', 'SaaS Growth', 'Productivity', 'Marketing Tips', 'Remote Work'].map((topic) => (
+                                        <span key={topic} className={`px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors ${topic === 'AI Technology' || topic === 'Productivity'
                                             ? 'bg-emerald-50 text-[#0be27d]'
                                             : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                                        }`}>
-                                        {topic}
-                                    </span>
-                                ))}
-                                <button className="px-3 py-1.5 rounded-full border border-dashed border-slate-300 text-slate-400 text-xs font-bold hover:border-[#0be27d] hover:text-[#0be27d] transition-colors flex items-center gap-1">
-                                    <span className="material-icons text-xs">add</span> Add Topic
-                                </button>
-                            </div>
-                        </section>
+                                            }`}>
+                                            {topic}
+                                        </span>
+                                    ))}
+                                    <button className="px-3 py-1.5 rounded-full border border-dashed border-slate-300 text-slate-400 text-xs font-bold hover:border-[#0be27d] hover:text-[#0be27d] transition-colors flex items-center gap-1 group/add">
+                                        <Image
+                                            src="/assets/Inspiration icons/ic_baseline-add.svg"
+                                            alt="add"
+                                            width={14}
+                                            height={14}
+                                            className="opacity-40 group-hover/add:opacity-100 transition-opacity"
+                                        />
+                                        Add Topic
+                                    </button>
+                                </div>
+                            </section>
 
-                        {/* Visual Themes */}
-                        <section>
-                            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Visual Themes</h3>
-                            <div className="grid grid-cols-2 gap-3">
-                                <div className="aspect-square rounded-xl bg-gradient-to-br from-emerald-100 to-emerald-200 relative overflow-hidden group cursor-pointer border border-transparent hover:border-[#0be27d] transition-all">
-                                    <div className="absolute inset-0 flex items-center justify-center">
-                                        <div className="w-12 h-12 rounded-full bg-white/30 backdrop-blur-md"></div>
+                            {/* Visual Themes */}
+                            <section>
+                                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Visual Themes</h3>
+                                <div className="grid grid-cols-2 gap-4">
+                                    {/* Minimalist - Active State */}
+                                    <div className="aspect-square rounded-2xl relative overflow-hidden cursor-pointer border-2 border-[#09c46d] shadow-lg shadow-emerald-100 group">
+                                        <Image
+                                            src="/assets/Inspiration icons/minimalist.png"
+                                            alt="Minimalist"
+                                            fill
+                                            className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                                        <span className="absolute bottom-3 left-4 text-[13px] font-black text-white uppercase tracking-wider">Minimalist</span>
                                     </div>
-                                    <span className="absolute bottom-2 left-2 text-[10px] font-bold text-emerald-900 uppercase">Minimalist</span>
+
+                                    {/* Cyberpunk */}
+                                    <div className="aspect-square rounded-2xl relative overflow-hidden cursor-pointer border-2 border-transparent hover:border-[#09c46d] transition-all group">
+                                        <Image
+                                            src="/assets/Inspiration icons/cyberpunk.png"
+                                            alt="Cyberpunk"
+                                            fill
+                                            className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                                        <span className="absolute bottom-3 left-4 text-[13px] font-black text-white uppercase tracking-wider">Cyberpunk</span>
+                                    </div>
+
+                                    {/* Vibrant */}
+                                    <div className="aspect-square rounded-2xl relative overflow-hidden cursor-pointer border-2 border-transparent hover:border-[#09c46d] transition-all group">
+                                        <Image
+                                            src="/assets/Inspiration icons/vibrant.png"
+                                            alt="Vibrant"
+                                            fill
+                                            className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                                        <span className="absolute bottom-3 left-4 text-[13px] font-black text-white uppercase tracking-wider">Vibrant</span>
+                                    </div>
+
+                                    {/* Gradients */}
+                                    <div className="aspect-square rounded-2xl relative overflow-hidden cursor-pointer border-2 border-transparent hover:border-[#09c46d] transition-all group">
+                                        <Image
+                                            src="/assets/Inspiration icons/gradients.png"
+                                            alt="Gradients"
+                                            fill
+                                            className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                                        <span className="absolute bottom-3 left-4 text-[13px] font-black text-white uppercase tracking-wider">Gradients</span>
+                                    </div>
                                 </div>
-                                <div className="aspect-square rounded-xl bg-slate-900 relative overflow-hidden group cursor-pointer border border-transparent hover:border-[#0be27d] transition-all">
-                                    <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1535295972055-1c762f4483e5?w=200')] bg-cover opacity-50"></div>
-                                    <span className="absolute bottom-2 left-2 text-[10px] font-bold text-white uppercase">Cyberpunk</span>
-                                </div>
-                                <div className="aspect-square rounded-xl bg-gradient-to-tr from-cyan-400 to-pink-500 relative overflow-hidden group cursor-pointer border border-transparent hover:border-[#0be27d] transition-all">
-                                    <span className="absolute bottom-2 left-2 text-[10px] font-bold text-white uppercase">Vibrant</span>
-                                </div>
-                                <div className="aspect-square rounded-xl bg-gradient-to-b from-indigo-500 to-purple-600 relative overflow-hidden group cursor-pointer border border-transparent hover:border-[#0be27d] transition-all">
-                                    <span className="absolute bottom-2 left-2 text-[10px] font-bold text-white uppercase">Gradients</span>
-                                </div>
-                            </div>
-                        </section>
+                            </section>
+
+                            <button className="w-full px-6 py-3 bg-black text-white text-sm font-bold rounded-xl hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 mt-4">
+                                <Image
+                                    src="/assets/Inspiration icons/material-symbols_refresh.svg"
+                                    alt="refresh"
+                                    width={20}
+                                    height={20}
+                                    className="brightness-0 invert animate-spin-slow"
+                                />
+                                Update Feed
+                            </button>
+                        </div>
                     </div>
 
                     {/* MAIN CONTENT */}
-                    <div className="flex-1 space-y-8">
+                    <div className="flex-1 space-y-8 p-8">
 
                         {/* Header & Tabs */}
                         <div className="flex items-end justify-between">
@@ -172,8 +259,8 @@ export default function InspirationPage() {
                                     <button
                                         key={filter}
                                         className={`px-4 py-1.5 text-xs font-bold rounded-md transition-all ${idx === 0
-                                                ? 'bg-white text-slate-900 shadow-sm'
-                                                : 'text-slate-500 hover:text-slate-700'
+                                            ? 'bg-white text-slate-900 shadow-sm'
+                                            : 'text-slate-500 hover:text-slate-700'
                                             }`}
                                     >
                                         {filter}
@@ -222,18 +309,36 @@ export default function InspirationPage() {
                                         {/* Stats */}
                                         <div className="flex items-center gap-4 py-2 border-t border-b border-slate-50">
                                             <div className="flex items-center gap-1.5 text-slate-400">
-                                                <span className="material-icons text-sm">favorite</span>
+                                                <Image
+                                                    src="/assets/Inspiration icons/mdi_favourite.svg"
+                                                    alt="likes"
+                                                    width={14}
+                                                    height={14}
+                                                    className="opacity-40"
+                                                />
                                                 <span className="text-xs font-bold text-slate-600">{item.stats.likes}</span>
                                             </div>
                                             {item.stats.comments && (
                                                 <div className="flex items-center gap-1.5 text-slate-400">
-                                                    <span className="material-icons text-sm">mode_comment</span>
+                                                    <Image
+                                                        src="/assets/Inspiration icons/material-symbols_comment.svg"
+                                                        alt="comments"
+                                                        width={14}
+                                                        height={14}
+                                                        className="opacity-40"
+                                                    />
                                                     <span className="text-xs font-bold text-slate-600">{item.stats.comments}</span>
                                                 </div>
                                             )}
                                             {item.stats.shares && (
                                                 <div className="flex items-center gap-1.5 text-slate-400">
-                                                    <span className="material-icons text-sm">share</span>
+                                                    <Image
+                                                        src="/assets/Inspiration icons/material-symbols_share.svg"
+                                                        alt="shares"
+                                                        width={14}
+                                                        height={14}
+                                                        className="opacity-40"
+                                                    />
                                                     <span className="text-xs font-bold text-slate-600">{item.stats.shares}</span>
                                                 </div>
                                             )}
@@ -247,16 +352,34 @@ export default function InspirationPage() {
 
                                         {/* Action Buttons */}
                                         <div className="grid grid-cols-3 gap-2">
-                                            <button className="flex items-center justify-center gap-1.5 py-2 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-slate-600 text-xs font-bold">
-                                                <span className="material-icons text-sm">auto_fix_high</span>
+                                            <button className="flex items-center justify-center gap-1.5 py-2 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-black text-xs font-bold">
+                                                <Image
+                                                    src="/assets/Inspiration icons/Vector.svg"
+                                                    alt="remix"
+                                                    width={14}
+                                                    height={14}
+                                                    className="brightness-0"
+                                                />
                                                 Remix
                                             </button>
-                                            <button className="flex items-center justify-center gap-1.5 py-2 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-slate-600 text-xs font-bold">
-                                                <span className="material-icons text-sm">flash_on</span>
+                                            <button className="flex items-center justify-center gap-1.5 py-2 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-black text-xs font-bold">
+                                                <Image
+                                                    src="/assets/Inspiration icons/ic_baseline-bolt.svg"
+                                                    alt="gen"
+                                                    width={14}
+                                                    height={14}
+                                                    className="brightness-0"
+                                                />
                                                 Gen
                                             </button>
-                                            <button className="flex items-center justify-center gap-1.5 py-2 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-slate-600 text-xs font-bold">
-                                                <span className="material-icons text-sm">event_note</span>
+                                            <button className="flex items-center justify-center gap-1.5 py-2 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-black text-xs font-bold">
+                                                <Image
+                                                    src="/assets/Inspiration icons/material-symbols_event.svg"
+                                                    alt="plan"
+                                                    width={14}
+                                                    height={14}
+                                                    className="brightness-0"
+                                                />
                                                 Plan
                                             </button>
                                         </div>
@@ -266,12 +389,6 @@ export default function InspirationPage() {
                         </div>
 
                         {/* Pagination / Load More */}
-                        <div className="mt-8 flex justify-center">
-                            <button className="px-6 py-3 bg-black text-white text-sm font-bold rounded-xl hover:bg-slate-800 transition-colors flex items-center gap-2">
-                                <span className="material-icons text-lg animate-spin-slow">autorenew</span>
-                                Update Feed
-                            </button>
-                        </div>
                     </div>
                 </div>
             </div>
