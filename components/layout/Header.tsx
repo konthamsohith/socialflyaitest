@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import NotificationsPopup from './NotificationsPopup';
 
 interface HeaderProps {
   title?: string;
@@ -10,6 +11,7 @@ interface HeaderProps {
 export default function Header({ title = 'Dashboard' }: HeaderProps) {
   const [selectedAccount, setSelectedAccount] = useState('My Brand');
   const [searchQuery, setSearchQuery] = useState('');
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
 
   return (
     <header className="h-20 bg-white border-b border-slate-200 fixed top-0 right-0 left-64 z-10 font-inter">
@@ -50,18 +52,24 @@ export default function Header({ title = 'Dashboard' }: HeaderProps) {
 
         {/* Right Section */}
         <div className="flex items-center gap-4">
-          <button className="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-50 relative">
-             <div className="w-6 h-6 relative">
-                <Image
-                    src="/assets/inappicons/notifications.svg"
-                    alt="Notifications"
-                    fill
-                    className="object-contain"
-                />
-             </div>
-             {/* Notification Dot - positioned relative to button */}
-            <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
-          </button>
+          <div className="relative">
+            <button 
+              onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
+              className={`w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-50 relative transition-colors ${isNotificationsOpen ? 'bg-slate-50' : ''}`}
+            >
+               <div className="w-6 h-6 relative">
+                  <Image
+                      src="/assets/inappicons/notifications.svg"
+                      alt="Notifications"
+                      fill
+                      className="object-contain"
+                  />
+               </div>
+               {/* Notification Dot - positioned relative to button */}
+              <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+            </button>
+            <NotificationsPopup isOpen={isNotificationsOpen} onClose={() => setIsNotificationsOpen(false)} />
+          </div>
           
           <div className="w-px h-8 bg-slate-200 mx-1"></div>
 
