@@ -15,7 +15,7 @@ export default function SettingsLayout({ children, title }: SettingsLayoutProps)
       <SettingsSidebar />
       <div className="ml-64">
         <Header title={title} />
-        <main className="pt-20 px-8 pb-12">
+        <main className="pt-20 px-12 pb-12 mt-8">
           {children}
         </main>
       </div>
