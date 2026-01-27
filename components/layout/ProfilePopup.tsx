@@ -42,7 +42,7 @@ export default function ProfilePopup({ isOpen, onClose }: ProfilePopupProps) {
         className="absolute top-14 right-0 w-72 bg-white rounded-2xl shadow-xl border border-slate-100/50 z-50 overflow-hidden font-inter"
     >
       {/* Header Section */}
-      <div className="bg-primary p-5">
+      <div className="bg-primary p-5 rounded-2xl">
         <div className="flex items-center gap-4 mb-3">
           {/* Avatar */}
           <div className="w-12 h-12 rounded-xl bg-white/20 flex-shrink-0 relative overflow-hidden">
