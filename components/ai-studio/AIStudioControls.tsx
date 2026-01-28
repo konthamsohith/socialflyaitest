@@ -103,7 +103,7 @@ export default function AIStudioControls({
             onClick={onGenerate}
             className="flex items-center gap-2 px-4 py-1.5 bg-[#0be27d] hover:bg-[#09c46d] text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap h-[34px]"
           >
-            <img src="/assets/dashboard_icons/vector.svg" alt="Generate" className="w-5 h-4" />
+            <img src="/assets/dashboard_icons/generate.svg" alt="Generate" className="w-5 h-4" />
             <span>Generate</span>
           </button>
         </div>

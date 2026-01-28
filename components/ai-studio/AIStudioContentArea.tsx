@@ -44,7 +44,7 @@ export default function AIStudioContentArea({
             className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded transition-colors"
             title="Refresh"
           >
-            <img src="/assets/dashboard_icons/ix--reload.svg" alt="Refresh" className="w-5 h-5" />
+            <img src="/assets/dashboard_icons/reload.svg" alt="Refresh" className="w-5 h-5" />
           </button>
         </div>
       </div>
@@ -80,7 +80,7 @@ export default function AIStudioContentArea({
             className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded transition-colors"
             title="Bold"
           >
-            <img src="/assets/dashboard_icons/Bold Icon.svg" alt="Bold" className="w-5 h-5" />
+            <img src="/assets/dashboard_icons/Bold_Icon.svg" alt="Bold" className="w-5 h-5" />
           </button>
           <button
             className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded transition-colors"
@@ -92,7 +92,7 @@ export default function AIStudioContentArea({
             className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded transition-colors"
             title="Link"
           >
-            <img src="/assets/dashboard_icons/Link Icon.svg" alt="Link" className="w-5 h-5" />
+            <img src="/assets/dashboard_icons/link_Icon.svg" alt="Link" className="w-5 h-5" />
           </button>
           <button
             className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded transition-colors"
