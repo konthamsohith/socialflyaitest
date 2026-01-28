@@ -109,14 +109,14 @@ export default function InboxPage() {
                                 onClick={() => setShowFilterModal(true)}
                                 className="flex items-center gap-2 text-slate-600 hover:text-slate-900 font-medium text-sm px-2"
                             >
-                                <img src="/assets/inbox-icons/filter_list.svg" alt="Filters" className="w-5 h-5" />
+                                <img src="/assets/dashboard_icons/filter_list.svg" alt="Filters" className="w-5 h-5" />
                                 Filters
                             </button>
                             <button
                                 onClick={() => setShowKeywordModal(true)}
                                 className="flex items-center gap-2 text-slate-600 hover:text-slate-900 font-medium text-sm px-2"
                             >
-                                <img src="/assets/inbox-icons/vpn_key.svg" alt="Keyword Rules" className="w-5 h-5 brightness-0" />
+                                <img src="/assets/inbox-icons/key.svg" alt="Keyword Rules" className="w-5 h-5" />
                                 Keyword Rules
                             </button>
                         </div>
@@ -127,7 +127,7 @@ export default function InboxPage() {
                                 className="flex items-center gap-2 text-slate-700 font-semibold text-sm bg-slate-50 hover:bg-slate-100 px-3 py-2 rounded-lg transition-all"
                             >
                                 Bulk Actions
-                                <img src="/assets/inbox-icons/heroicons_chevron-up-solid.svg" alt="Expand" className="w-4 h-4" />
+                                <img src="/assets/inbox-icons/Vector.svg" alt="Expand" className="w-4 h-4" />
                             </button>
                             {showBulkActions && (
                                 <BulkActionsPopup onClose={() => setShowBulkActions(false)} />
@@ -214,7 +214,11 @@ export default function InboxPage() {
                                                         e.stopPropagation();
                                                         handleRemoveKeyword(kw);
                                                     }}
-                                                    src="/assets/inbox-icons/x_remove.svg"
+                                                    src={
+                                                        kw === 'OFFER' ? "/assets/inbox-icons/material-symbols_close.svg" :
+                                                            ['SCAM', 'CRYPTO', 'FREE GIFT'].includes(kw) ? "/assets/inbox-icons/material-symbols_close1.svg" :
+                                                                "/assets/inbox-icons/x_remove.svg"
+                                                    }
                                                     alt="Remove"
                                                     className="w-2.5 h-2.5"
                                                 />

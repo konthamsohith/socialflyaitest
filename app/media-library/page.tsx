@@ -100,7 +100,7 @@ export default function MediaLibraryPage() {
                     <div className="flex items-center justify-between w-full">
                         <div className="flex items-center gap-6">
                             <div className="flex items-center gap-3">
-                                <button className="flex items-center gap-2 bg-[#0be27d] text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-[#09c46d] transition-colors">
+                                <button className="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-800 transition-colors">
                                     <Image
                                         src="/assets/Media library/upload.svg"
                                         alt="Upload"
@@ -111,7 +111,7 @@ export default function MediaLibraryPage() {
                                     Upload Media
                                 </button>
 
-                                <button className="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-800 transition-colors">
+                                <button className="flex items-center gap-2 bg-[#0be27d] text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-[#09c46d] transition-colors">
                                     <Image
                                         src="/assets/Media library/auto_awesome.svg"
                                         alt="AI"

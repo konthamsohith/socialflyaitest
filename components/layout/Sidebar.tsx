@@ -12,7 +12,6 @@ const navigationItems = [
   { icon: 'calender.svg', label: 'Calendar', href: '/calendar' },
   { icon: 'inbox.svg', label: 'Inbox', href: '/inbox' },
   { icon: 'inspiration.svg', label: 'Inspiration', href: '/inspiration' },
-  { icon: 'video.svg', label: 'Video', href: '/video' },
   { icon: 'media_library.svg', label: 'Media Library', href: '/media-library' },
   { icon: 'analytics.svg', label: 'Analytics', href: '/analytics' },
   { icon: 'teams.svg', label: 'Teams', href: '/teams' },
@@ -87,25 +86,25 @@ function UserProfileSection() {
 
   return (
     <div className="p-4 relative" ref={triggerRef}>
-      <SidebarProfilePopup 
-        isOpen={isOpen} 
-        onClose={() => setIsOpen(false)} 
+      <SidebarProfilePopup
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
         triggerRef={triggerRef}
       />
-      <div 
+      <div
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-3 p-3 rounded-xl bg-primary hover:bg-primary-dark cursor-pointer transition-colors text-white relative z-10"
       >
         <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
-             {/* Avatar Image Placeholder */}
-             <div className="w-8 h-8 rounded-full bg-slate-200 overflow-hidden relative">
-                <Image
-                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=faces"
-                    alt="Alex Rivera"
-                    width={32}
-                    height={32}
-                />
-             </div>
+          {/* Avatar Image Placeholder */}
+          <div className="w-8 h-8 rounded-full bg-slate-200 overflow-hidden relative">
+            <Image
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=faces"
+              alt="Alex Rivera"
+              width={32}
+              height={32}
+            />
+          </div>
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-xs font-bold truncate">Alex Rivera</p>
@@ -114,7 +113,7 @@ function UserProfileSection() {
         {/* Three dots menu */}
         <button className="text-white/80 hover:text-white transition-colors">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-             <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+            <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
           </svg>
         </button>
       </div>
