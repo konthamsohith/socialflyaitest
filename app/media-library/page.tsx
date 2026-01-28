@@ -2,6 +2,7 @@
 
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { useState } from 'react';
+import Image from 'next/image';
 
 // Mock Data (Shared with Inspiration for now as they share the same data structure)
 const assets = [
@@ -95,55 +96,99 @@ export default function MediaLibraryPage() {
             <div className="flex flex-col h-[calc(100vh-64px)] overflow-hidden">
 
                 {/* Top Toolbar - Specific to Media Library */}
-                <div className="h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between flex-shrink-0">
+                <div className="h-20 bg-white px-8 flex items-end pb-4 flex-shrink-0">
+                    <div className="flex items-center justify-between w-full">
+                        <div className="flex items-center gap-6">
+                            <div className="flex items-center gap-3">
+                                <button className="flex items-center gap-2 bg-[#0be27d] text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-[#09c46d] transition-colors">
+                                    <Image
+                                        src="/assets/Media library/upload.svg"
+                                        alt="Upload"
+                                        width={18}
+                                        height={18}
+                                        className="brightness-0 invert"
+                                    />
+                                    Upload Media
+                                </button>
 
-                    <div className="flex items-center gap-4">
-                        <button className="flex items-center gap-2 bg-[#0be27d] text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-[#09c46d] transition-colors">
-                            <span className="material-icons text-lg">upload</span>
-                            Upload Media
-                        </button>
+                                <button className="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-800 transition-colors">
+                                    <Image
+                                        src="/assets/Media library/auto_awesome.svg"
+                                        alt="AI"
+                                        width={18}
+                                        height={18}
+                                        className="brightness-0 invert"
+                                    />
+                                    Create with AI
+                                </button>
+                            </div>
 
-                        <button className="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-800 transition-colors">
-                            <span className="material-icons text-lg">auto_awesome</span>
-                            Create with AI
-                        </button>
-                    </div>
+                            <div className="h-6 w-px bg-slate-200"></div>
 
-                    <div className="flex items-center gap-6">
-                        {/* View Toggle */}
-                        <div className="flex items-center bg-slate-100 rounded-lg p-1">
-                            <button className="p-1.5 rounded-md bg-white text-slate-900 shadow-sm">
-                                <span className="material-icons text-xl">grid_view</span>
-                            </button>
-                            <button className="p-1.5 rounded-md text-slate-400 hover:text-slate-600">
-                                <span className="material-icons text-xl">view_list</span>
-                            </button>
+                            {/* View Toggle */}
+                            <div className="flex items-center bg-slate-100 rounded-lg p-1">
+                                <button className="p-1 rounded-md bg-white text-slate-900 shadow-sm flex items-center justify-center">
+                                    <Image
+                                        src="/assets/Media library/button.p-1.5.svg"
+                                        alt="Grid View"
+                                        width={28}
+                                        height={28}
+                                    />
+                                </button>
+                                <button className="p-1 rounded-md text-slate-400 hover:text-slate-600 flex items-center justify-center">
+                                    <Image
+                                        src="/assets/Media library/button.p-1.5 (1).svg"
+                                        alt="List View"
+                                        width={28}
+                                        height={28}
+                                        className="opacity-60"
+                                    />
+                                </button>
+                            </div>
                         </div>
 
-                        <div className="h-6 w-px bg-slate-200"></div>
+                        <div className="flex items-center gap-4">
+                            <button className="flex items-center gap-2 text-slate-600 font-semibold text-sm hover:text-slate-900">
+                                <Image
+                                    src="/assets/Media library/material-symbols_sort.svg"
+                                    alt="Sort"
+                                    width={18}
+                                    height={18}
+                                    className="opacity-60"
+                                />
+                                Sort
+                            </button>
 
-                        <button className="flex items-center gap-2 text-slate-600 font-semibold text-sm hover:text-slate-900">
-                            <span className="material-icons text-lg">sort</span>
-                            Sort
-                        </button>
-
-                        <button className="flex items-center gap-2 text-slate-600 font-semibold text-sm hover:text-slate-900">
-                            <span className="material-icons text-lg">filter_list</span>
-                            Filters
-                        </button>
+                            <button className="flex items-center gap-2 text-slate-600 font-semibold text-sm hover:text-slate-900">
+                                <Image
+                                    src="/assets/Media library/mynaui_filter.svg"
+                                    alt="Filters"
+                                    width={18}
+                                    height={18}
+                                    className="opacity-60"
+                                />
+                                Filters
+                            </button>
+                        </div>
                     </div>
                 </div>
 
                 <div className="flex flex-1 overflow-hidden">
                     {/* Inner Sidebar - Library */}
-                    <div className="w-64 bg-white border-r border-slate-200 flex-shrink-0 flex flex-col hidden md:flex overflow-y-auto">
+                    <div className="w-64 bg-white flex-shrink-0 flex flex-col hidden md:flex overflow-y-auto">
                         <div className="p-6">
                             <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Library</h2>
                             <ul className="space-y-1">
                                 <li>
                                     <button className="w-full flex items-center justify-between px-3 py-2 bg-emerald-50 text-emerald-600 rounded-lg text-sm font-semibold transition-colors">
                                         <div className="flex items-center gap-3">
-                                            <span className="material-icons text-lg">folder_open</span>
+                                            <Image
+                                                src="/assets/Media library/mdi_folder-special.svg"
+                                                alt="All Media"
+                                                width={18}
+                                                height={18}
+                                                className="[filter:brightness(0)_invert(52%)_sepia(90%)_saturate(1352%)_hue-rotate(114deg)_brightness(101%)_contrast(101%)]"
+                                            />
                                             All Media
                                         </div>
                                         <span className="text-xs font-bold">1,248</span>
@@ -152,7 +197,13 @@ export default function MediaLibraryPage() {
                                 <li>
                                     <button className="w-full flex items-center justify-between px-3 py-2 text-slate-600 hover:bg-slate-50 rounded-lg text-sm font-medium transition-colors">
                                         <div className="flex items-center gap-3">
-                                            <span className="material-icons text-lg">image</span>
+                                            <Image
+                                                src="/assets/Media library/material-symbols_image.svg"
+                                                alt="Images"
+                                                width={18}
+                                                height={18}
+                                                className="opacity-60"
+                                            />
                                             Images
                                         </div>
                                         <span className="text-xs text-slate-400">842</span>
@@ -161,7 +212,13 @@ export default function MediaLibraryPage() {
                                 <li>
                                     <button className="w-full flex items-center justify-between px-3 py-2 text-slate-600 hover:bg-slate-50 rounded-lg text-sm font-medium transition-colors">
                                         <div className="flex items-center gap-3">
-                                            <span className="material-icons text-lg">videocam</span>
+                                            <Image
+                                                src="/assets/Media library/material-symbols_video-library.svg"
+                                                alt="Videos"
+                                                width={18}
+                                                height={18}
+                                                className="opacity-60"
+                                            />
                                             Videos
                                         </div>
                                         <span className="text-xs text-slate-400">156</span>
@@ -170,7 +227,13 @@ export default function MediaLibraryPage() {
                                 <li>
                                     <button className="w-full flex items-center justify-between px-3 py-2 text-slate-600 hover:bg-slate-50 rounded-lg text-sm font-medium transition-colors">
                                         <div className="flex items-center gap-3">
-                                            <span className="material-icons text-lg">auto_awesome</span>
+                                            <Image
+                                                src="/assets/Media library/mdi_psychology.svg"
+                                                alt="AI Generated"
+                                                width={18}
+                                                height={18}
+                                                className="opacity-60"
+                                            />
                                             AI Generated
                                         </div>
                                         <span className="text-xs text-slate-400">250</span>
@@ -182,24 +245,42 @@ export default function MediaLibraryPage() {
                         <div className="px-6 pb-4">
                             <div className="flex items-center justify-between mb-4">
                                 <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider">User Folders</h2>
-                                <button className="text-xs font-bold text-[#0be27d] hover:underline">+ New</button>
+                                <button className="text-xs font-bold text-[#0be27d] transition-colors hover:text-[#09c46d]">+ New</button>
                             </div>
                             <ul className="space-y-1">
                                 <li>
                                     <button className="w-full flex items-center gap-3 px-3 py-2 text-slate-700 hover:bg-slate-50 rounded-lg text-sm font-medium transition-colors">
-                                        <span className="material-icons text-amber-400 text-lg">folder</span>
+                                        <Image
+                                            src="/assets/Media library/material-symbols_folder.svg"
+                                            alt="Summer Campaign"
+                                            width={18}
+                                            height={18}
+                                            className="[filter:brightness(0)_invert(84%)_sepia(57%)_saturate(557%)_hue-rotate(338deg)_brightness(102%)_contrast(98%)]"
+                                        />
                                         Summer Campaign 24
                                     </button>
                                 </li>
                                 <li>
                                     <button className="w-full flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-50 rounded-lg text-sm font-medium transition-colors">
-                                        <span className="material-icons text-blue-400 text-lg">folder</span>
+                                        <Image
+                                            src="/assets/Media library/material-symbols_folder (1).svg"
+                                            alt="Product Launch"
+                                            width={18}
+                                            height={18}
+                                            className="[filter:brightness(0)_invert(74%)_sepia(47%)_saturate(2013%)_hue-rotate(185deg)_brightness(102%)_contrast(102%)]"
+                                        />
                                         Product Launch
                                     </button>
                                 </li>
                                 <li>
                                     <button className="w-full flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-50 rounded-lg text-sm font-medium transition-colors">
-                                        <span className="material-icons text-purple-400 text-lg">folder</span>
+                                        <Image
+                                            src="/assets/Media library/material-symbols_folder (2).svg"
+                                            alt="Brand Assets"
+                                            width={18}
+                                            height={18}
+                                            className="[filter:brightness(0)_invert(47%)_sepia(80%)_saturate(3922%)_hue-rotate(248deg)_brightness(94%)_contrast(104%)]"
+                                        />
                                         Brand Assets
                                     </button>
                                 </li>
@@ -277,14 +358,20 @@ export default function MediaLibraryPage() {
 
                     {/* Right Details Panel */}
                     {selectedAsset && (
-                        <div className="w-80 bg-white border-l border-slate-200 flex-shrink-0 flex flex-col h-full overflow-y-auto">
+                        <div className="w-80 bg-white flex-shrink-0 flex flex-col h-full overflow-y-auto">
                             <div className="p-5 border-b border-slate-100 flex items-center justify-between">
                                 <h3 className="font-bold text-slate-800">Asset Details</h3>
                                 <button
                                     onClick={() => setSelectedAssetId(null)}
-                                    className="text-slate-400 hover:text-slate-600"
+                                    className="p-1.5 rounded-lg hover:bg-slate-100 transition-colors flex items-center justify-center"
                                 >
-                                    <span className="material-icons">close</span>
+                                    <Image
+                                        src="/assets/Media library/button.p-1.svg"
+                                        alt="Close"
+                                        width={20}
+                                        height={20}
+                                        className="opacity-40"
+                                    />
                                 </button>
                             </div>
 
@@ -323,7 +410,13 @@ export default function MediaLibraryPage() {
 
                                 {/* AI Action */}
                                 <button className="w-full py-2.5 bg-blue-50 text-blue-600 text-sm font-bold rounded-xl hover:bg-blue-100 transition-colors flex items-center justify-center gap-2">
-                                    <span className="material-icons text-base">auto_awesome</span>
+                                    <Image
+                                        src="/assets/Media library/si_ai-fill.svg"
+                                        alt="AI Studio"
+                                        width={18}
+                                        height={18}
+                                        className="[filter:brightness(0)_invert(31%)_sepia(94%)_saturate(3054%)_hue-rotate(218deg)_brightness(94%)_contrast(102%)]"
+                                    />
                                     Edit in AI Studio
                                 </button>
 
@@ -360,7 +453,13 @@ export default function MediaLibraryPage() {
                                         Download Asset
                                     </button>
                                     <button className="w-full flex items-center justify-center gap-2 text-red-500 text-xs font-bold hover:text-red-700 transition-colors">
-                                        <span className="material-icons text-sm">delete</span>
+                                        <Image
+                                            src="/assets/Media library/ic_baseline-delete.svg"
+                                            alt="Delete"
+                                            width={16}
+                                            height={16}
+                                            className="[filter:brightness(0)_invert(38%)_sepia(87%)_saturate(2536%)_hue-rotate(336deg)_brightness(101%)_contrast(101%)]"
+                                        />
                                         Move to Trash
                                     </button>
                                 </div>
