@@ -1,112 +1,129 @@
 interface AIStudioContentAreaProps {
-  activeTab?: string;
-  onTabChange?: (tab: string) => void;
-  onCopy?: () => void;
-  onRefresh?: () => void;
+  onRegenerate?: () => void;
+  onCopyHashtags?: () => void;
+  onAddHashtags?: () => void;
 }
 
-const tabs = ['Caption', 'Thread', 'Video Script'];
+const toneOptions = ['Professional', 'Witty', 'Urgent', 'Friendly'];
+const hashtags = ['#SocialMedia2024', '#DigitalMarketing', '#ContentStrategy', '#ViralGrowth', '#Socialflyai', '#Entrepreneurship', '#AIContent'];
 
 export default function AIStudioContentArea({
-  activeTab = 'Caption',
-  onTabChange,
-  onCopy,
-  onRefresh,
+  onRegenerate,
+  onCopyHashtags,
+  onAddHashtags,
 }: AIStudioContentAreaProps) {
   return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col flex-shrink-0 overflow-hidden">
-      {/* Tabs & Toolbar Section */}
-      <div className="bg-[#F8FAFC] border-b border-slate-200 pl-8 pr-5 flex items-center justify-between flex-shrink-0">
-        <div className="flex gap-8">
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => onTabChange?.(tab)}
-              className={`py-4 text-sm font-medium transition-colors relative whitespace-nowrap ${activeTab === tab ? 'text-[#0be27d]' : 'text-slate-500 hover:text-slate-700'
-                }`}
-            >
-              {tab}
-              {activeTab === tab && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0be27d]"></div>}
-            </button>
-          ))}
+    <div className="flex-1 flex flex-col bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+      
+      {/* Header */}
+      <div className="p-6 pb-4">
+        <h2 className="text-sm font-bold text-[#0be27d] uppercase tracking-wide border-b-2 border-[#0be27d] inline-block pb-1 mb-6">
+            Social Post
+        </h2>
+
+        {/* Input Area */}
+        <div className="mb-6">
+            <div className="flex justify-between items-end mb-2">
+                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">
+                    Caption Generator / Prompt
+                </label>
+            </div>
+            
+            <div className="relative mb-3">
+                <textarea 
+                    placeholder="Describe the topic for your social media post..."
+                    className="w-full h-24 bg-[#F8FAFC] border-0 rounded-xl p-4 text-base text-slate-700 placeholder:text-slate-400 focus:ring-1 focus:ring-slate-300 outline-none resize-none"
+                />
+                <div className="absolute right-4 bottom-4">
+                     <img src="/assets/aistudio/generate.svg" alt="" className="w-5 h-5 mix-blend-luminosity mb-2" />
+                </div>
+            </div>
+
+            <div className="flex justify-end">
+                <button 
+                    onClick={onRegenerate}
+                    className="flex items-center gap-2 px-4 py-2 bg-[#0be27d] hover:bg-[#09c46d] text-white rounded-lg text-xs font-bold transition-colors"
+                >
+                    <img src="/assets/dashboard_icons/reload.svg" alt="" className="w-4 h-4 brightness-0 invert" />
+                    <span>Regenerate Caption</span>
+                </button>
+            </div>
         </div>
 
-        <div className="flex gap-1 flex-shrink-0">
-          <button
-            onClick={onCopy}
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded transition-colors"
-            title="Copy"
-          >
-            <img src="/assets/dashboard_icons/mdi_content-copy.svg" alt="Copy" className="w-5 h-5" />
-          </button>
-          <button
-            onClick={onRefresh}
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded transition-colors"
-            title="Refresh"
-          >
-            <img src="/assets/dashboard_icons/reload.svg" alt="Refresh" className="w-5 h-5" />
-          </button>
-        </div>
-      </div>
-
-      {/* Content Area Section */}
-      <div className="flex flex-col">
-        {/* Text Content */}
-        <div className="px-8 py-6">
-          <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide mb-5">
-            Suggested {activeTab}:
-          </p>
-
-          <div className="space-y-5 text-slate-800 leading-relaxed text-[15px]">
-            <p>Summer is just around the corner, and we're ready to make it legendary! ☀️</p>
-
-            <p>
-              Whether you're planning a beach getaway or a city escape, our new collection has everything you need to stay
-              cool and look sharp.
-            </p>
-
-            <p>
-              Don't wait for the heatwave to hit – get ahead of the curve and refresh your wardrobe today. Tap the link in
-              our bio to shop the Summer '24 drop! 🛍️
-            </p>
-
-            <p className="text-[#0be27d] font-normal">#SummerVibes #NewDrop #StyleInspiration #TravelEssential</p>
-          </div>
+        {/* Tone Selector */}
+        <div className="flex items-center gap-3 mb-8">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Tone:</span>
+            <div className="flex gap-2">
+                {toneOptions.map((tone) => (
+                    <button
+                        key={tone}
+                        className={`px-3 py-1 text-[11px] font-bold rounded-lg transition-colors ${
+                            tone === 'Professional' 
+                                ? 'bg-[#E6FFEF] text-[#0be27d]' 
+                                : 'bg-slate-50 text-slate-500 hover:bg-slate-100'
+                        }`}
+                    >
+                        {tone}
+                    </button>
+                ))}
+            </div>
         </div>
 
-        {/* Formatting Toolbar */}
-        <div className="px-8 py-4 border-t border-slate-100 flex items-center gap-2">
-          <button
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded transition-colors"
-            title="Bold"
-          >
-            <img src="/assets/dashboard_icons/Bold_Icon.svg" alt="Bold" className="w-5 h-5" />
-          </button>
-          <button
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded transition-colors"
-            title="Italic"
-          >
-            <img src="/assets/dashboard_icons/Italic Icon.svg" alt="Italic" className="w-5 h-5" />
-          </button>
-          <button
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded transition-colors"
-            title="Link"
-          >
-            <img src="/assets/dashboard_icons/link_Icon.svg" alt="Link" className="w-5 h-5" />
-          </button>
-          <button
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded transition-colors"
-            title="Emoji"
-          >
-            <img src="/assets/dashboard_icons/Emoji Icon.svg" alt="Emoji" className="w-5 h-5" />
-          </button>
-          <button
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded transition-colors"
-            title="Image"
-          >
-            <img src="/assets/dashboard_icons/Gallery Icon.svg" alt="Image" className="w-5 h-5" />
-          </button>
+        {/* Generated Content */}
+        <div className="bg-[#F8FAFC] rounded-xl p-6 mb-8">
+            <h1 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                5 Ways to Master Your Social Media Strategy in 2024 🚀
+            </h1>
+            <div className="space-y-4 text-sm text-slate-600 leading-relaxed">
+                <p>
+                    Most brands are still using 2022 tactics for a 2024 world. The secret isn't just "posting more"—it's about creating content that starts a conversation.
+                </p>
+                <p>Here's what's working right now:</p>
+                <ol className="list-decimal list-inside space-y-1 ml-1">
+                    <li>Short-form video with high-hook value.</li>
+                    <li>Authentic behind-the-scenes storytelling.</li>
+                    <li>Community-driven engagement.</li>
+                </ol>
+            </div>
         </div>
+
+        {/* Hashtag Generator */}
+        <div className="bg-white border-t border-slate-100 pt-6">
+            <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2 text-slate-900">
+                    <img src="/assets/aistudio/generate.svg" alt="" className="w-4 h-4 text-[#0be27d] filter hue-rotate-90" style={{filter: 'invert(52%) sepia(35%) saturate(838%) hue-rotate(99deg) brightness(97%) contrast(92%)'}} />
+                    <span className="font-bold text-sm">Hashtag Generator</span>
+                </div>
+                <div className="flex gap-2">
+                    <button 
+                        onClick={onCopyHashtags}
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-md text-[11px] font-bold transition-colors"
+                    >
+                        <img src="/assets/dashboard_icons/mdi_content-copy.svg" alt="" className="w-3.5 h-3.5" />
+                        <span>Copy All</span>
+                    </button>
+                    <button 
+                        onClick={onAddHashtags}
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-[#E6FFEF] hover:bg-[#d0fbe0] text-[#0be27d] rounded-md text-[11px] font-bold transition-colors"
+                    >
+                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Add to Post</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div className="flex flex-wrap gap-2">
+                {hashtags.map((tag) => (
+                    <span key={tag} className="px-3 py-1.5 bg-[#F8FAFC] text-slate-500 rounded-md text-[11px] font-medium border border-slate-100">
+                        {tag}
+                    </span>
+                ))}
+            </div>
+        </div>
+
       </div>
     </div>
   );
