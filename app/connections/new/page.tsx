@@ -189,7 +189,7 @@ export default function SelectPlatformPage() {
               `}
                     >
                         Continue
-                        <img src="/assets/dashboard_icons/line-md_arrow-right.svg" alt="Arrow Right" className="w-5 h-5" />
+                        <img src="/assets/dashboard_icons/arrow-right.svg" alt="Arrow Right" className="w-5 h-5" />
                     </button>
                 </div>
             </div>

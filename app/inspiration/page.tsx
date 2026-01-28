@@ -83,7 +83,7 @@ export default function InspirationPage() {
                             >
                                 {tab === 'Preferences' && (
                                     <Image
-                                        src="/assets/Inspiration icons/material-symbols_tune.svg"
+                                        src="/assets/insipiration-icons/preferences.svg"
                                         alt="tune"
                                         width={18}
                                         height={18}
@@ -92,7 +92,7 @@ export default function InspirationPage() {
                                 )}
                                 {tab === 'Competitors' && (
                                     <Image
-                                        src="/assets/Inspiration icons/fa6-solid_users.svg"
+                                        src="/assets/insipiration-icons/competitors.svg"
                                         alt="people"
                                         width={18}
                                         height={18}
@@ -101,7 +101,7 @@ export default function InspirationPage() {
                                 )}
                                 {tab === 'Hashtags' && (
                                     <Image
-                                        src="/assets/Inspiration icons/ic_twotone-tag.svg"
+                                        src="/assets/insipiration-icons/hashtags.svg"
                                         alt="Hashtags"
                                         width={18}
                                         height={18}
@@ -115,7 +115,7 @@ export default function InspirationPage() {
 
                     <button className="flex items-center gap-2 px-4 py-2 bg-[#0be27d] hover:bg-[#09c46d] text-white rounded-lg text-sm font-bold transition-colors shadow-sm shadow-emerald-200">
                         <Image
-                            src="/assets/Inspiration icons/material-symbols_bookmark.svg"
+                            src="/assets/insipiration-icons/bookmark.svg"
                             alt="bookmark"
                             width={18}
                             height={18}
@@ -141,7 +141,7 @@ export default function InspirationPage() {
                                     </select>
                                     <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
                                         <Image
-                                            src="/assets/Inspiration icons/ic_baseline-expand-more.svg"
+                                            src="/assets/inappicons/dropdown.svg"
                                             alt="more"
                                             width={18}
                                             height={18}
@@ -165,14 +165,7 @@ export default function InspirationPage() {
                                         </span>
                                     ))}
                                     <button className="px-3 py-1.5 rounded-full border border-dashed border-slate-300 text-slate-400 text-xs font-bold hover:border-[#0be27d] hover:text-[#0be27d] transition-colors flex items-center gap-1 group/add">
-                                        <Image
-                                            src="/assets/Inspiration icons/ic_baseline-add.svg"
-                                            alt="add"
-                                            width={14}
-                                            height={14}
-                                            className="opacity-40 group-hover/add:opacity-100 transition-opacity"
-                                        />
-                                        Add Topic
+                                        + Add Topic
                                     </button>
                                 </div>
                             </section>
@@ -184,7 +177,7 @@ export default function InspirationPage() {
                                     {/* Minimalist - Active State */}
                                     <div className="aspect-square rounded-2xl relative overflow-hidden cursor-pointer border-2 border-[#09c46d] shadow-lg shadow-emerald-100 group">
                                         <Image
-                                            src="/assets/Inspiration icons/minimalist.png"
+                                            src="/assets/insipiration-icons/minimalist.png"
                                             alt="Minimalist"
                                             fill
                                             className="object-cover transition-transform duration-500 group-hover:scale-110"
@@ -196,7 +189,7 @@ export default function InspirationPage() {
                                     {/* Cyberpunk */}
                                     <div className="aspect-square rounded-2xl relative overflow-hidden cursor-pointer border-2 border-transparent hover:border-[#09c46d] transition-all group">
                                         <Image
-                                            src="/assets/Inspiration icons/cyberpunk.png"
+                                            src="/assets/insipiration-icons/cyberpunk.png"
                                             alt="Cyberpunk"
                                             fill
                                             className="object-cover transition-transform duration-500 group-hover:scale-110"
@@ -208,7 +201,7 @@ export default function InspirationPage() {
                                     {/* Vibrant */}
                                     <div className="aspect-square rounded-2xl relative overflow-hidden cursor-pointer border-2 border-transparent hover:border-[#09c46d] transition-all group">
                                         <Image
-                                            src="/assets/Inspiration icons/vibrant.png"
+                                            src="/assets/insipiration-icons/vibrant.png"
                                             alt="Vibrant"
                                             fill
                                             className="object-cover transition-transform duration-500 group-hover:scale-110"
@@ -220,7 +213,7 @@ export default function InspirationPage() {
                                     {/* Gradients */}
                                     <div className="aspect-square rounded-2xl relative overflow-hidden cursor-pointer border-2 border-transparent hover:border-[#09c46d] transition-all group">
                                         <Image
-                                            src="/assets/Inspiration icons/gradients.png"
+                                            src="/assets/insipiration-icons/gradient.png"
                                             alt="Gradients"
                                             fill
                                             className="object-cover transition-transform duration-500 group-hover:scale-110"
@@ -233,7 +226,7 @@ export default function InspirationPage() {
 
                             <button className="w-full px-6 py-3 bg-black text-white text-sm font-bold rounded-xl hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 mt-4">
                                 <Image
-                                    src="/assets/Inspiration icons/material-symbols_refresh.svg"
+                                    src="/assets/insipiration-icons/reload.svg"
                                     alt="refresh"
                                     width={20}
                                     height={20}
@@ -310,7 +303,7 @@ export default function InspirationPage() {
                                         <div className="flex items-center gap-4 py-2 border-t border-b border-slate-50">
                                             <div className="flex items-center gap-1.5 text-slate-400">
                                                 <Image
-                                                    src="/assets/Inspiration icons/mdi_favourite.svg"
+                                                    src="/assets/insipiration-icons/gray_likes.svg"
                                                     alt="likes"
                                                     width={14}
                                                     height={14}
@@ -321,7 +314,7 @@ export default function InspirationPage() {
                                             {item.stats.comments && (
                                                 <div className="flex items-center gap-1.5 text-slate-400">
                                                     <Image
-                                                        src="/assets/Inspiration icons/material-symbols_comment.svg"
+                                                        src="/assets/insipiration-icons/gray_comments.svg"
                                                         alt="comments"
                                                         width={14}
                                                         height={14}
@@ -333,7 +326,7 @@ export default function InspirationPage() {
                                             {item.stats.shares && (
                                                 <div className="flex items-center gap-1.5 text-slate-400">
                                                     <Image
-                                                        src="/assets/Inspiration icons/material-symbols_share.svg"
+                                                        src="/assets/insipiration-icons/gray_share.svg"
                                                         alt="shares"
                                                         width={14}
                                                         height={14}
@@ -354,7 +347,7 @@ export default function InspirationPage() {
                                         <div className="grid grid-cols-3 gap-2">
                                             <button className="flex items-center justify-center gap-1.5 py-2 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-black text-xs font-bold">
                                                 <Image
-                                                    src="/assets/Inspiration icons/Vector.svg"
+                                                    src="/assets/insipiration-icons/remix.svg"
                                                     alt="remix"
                                                     width={14}
                                                     height={14}
@@ -364,7 +357,7 @@ export default function InspirationPage() {
                                             </button>
                                             <button className="flex items-center justify-center gap-1.5 py-2 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-black text-xs font-bold">
                                                 <Image
-                                                    src="/assets/Inspiration icons/ic_baseline-bolt.svg"
+                                                    src="/assets/insipiration-icons/gen.svg"
                                                     alt="gen"
                                                     width={14}
                                                     height={14}
@@ -374,7 +367,7 @@ export default function InspirationPage() {
                                             </button>
                                             <button className="flex items-center justify-center gap-1.5 py-2 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors text-black text-xs font-bold">
                                                 <Image
-                                                    src="/assets/Inspiration icons/material-symbols_event.svg"
+                                                    src="/assets/insipiration-icons/plan.svg"
                                                     alt="plan"
                                                     width={14}
                                                     height={14}

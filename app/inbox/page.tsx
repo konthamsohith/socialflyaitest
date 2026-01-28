@@ -109,14 +109,14 @@ export default function InboxPage() {
                                 onClick={() => setShowFilterModal(true)}
                                 className="flex items-center gap-2 text-slate-600 hover:text-slate-900 font-medium text-sm px-2"
                             >
-                                <img src="/assets/dashboard_icons/filter_list.svg" alt="Filters" className="w-5 h-5" />
+                                <img src="/assets/inbox-icons/filter_list.svg" alt="Filters" className="w-5 h-5" />
                                 Filters
                             </button>
                             <button
                                 onClick={() => setShowKeywordModal(true)}
                                 className="flex items-center gap-2 text-slate-600 hover:text-slate-900 font-medium text-sm px-2"
                             >
-                                <img src="/assets/dashboard_icons/vpn_key.svg" alt="Keyword Rules" className="w-5 h-5 brightness-0" />
+                                <img src="/assets/inbox-icons/vpn_key.svg" alt="Keyword Rules" className="w-5 h-5 brightness-0" />
                                 Keyword Rules
                             </button>
                         </div>
@@ -127,7 +127,7 @@ export default function InboxPage() {
                                 className="flex items-center gap-2 text-slate-700 font-semibold text-sm bg-slate-50 hover:bg-slate-100 px-3 py-2 rounded-lg transition-all"
                             >
                                 Bulk Actions
-                                <img src="/assets/dashboard_icons/heroicons_chevron-up-solid.svg" alt="Expand" className="w-4 h-4" />
+                                <img src="/assets/inbox-icons/heroicons_chevron-up-solid.svg" alt="Expand" className="w-4 h-4" />
                             </button>
                             {showBulkActions && (
                                 <BulkActionsPopup onClose={() => setShowBulkActions(false)} />
@@ -153,7 +153,7 @@ export default function InboxPage() {
                                 <div className="bg-slate-50 p-4 rounded-xl flex items-center justify-between">
                                     <div className="flex items-center gap-3">
                                         <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 p-2">
-                                            <img src="/assets/dashboard_icons/ic_baseline-auto-delete.svg" alt="Auto-Hide" className="w-full h-full" />
+                                            <img src="/assets/inbox-icons/auto_delete.svg" alt="Auto-Hide" className="w-full h-full" />
                                         </div>
                                         <div>
                                             <p className="text-sm font-bold text-slate-800">Auto-Hide Spam</p>
@@ -173,7 +173,7 @@ export default function InboxPage() {
                                 <div className="bg-slate-50 p-4 rounded-xl flex items-center justify-between">
                                     <div className="flex items-center gap-3">
                                         <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 p-2">
-                                            <img src="/assets/dashboard_icons/material-symbols_report.svg" alt="Flag" className="w-full h-full" />
+                                            <img src="/assets/inbox-icons/hex_hazard.svg" alt="Flag" className="w-full h-full" />
                                         </div>
                                         <div>
                                             <p className="text-sm font-bold text-slate-800">Flag Profanity</p>
@@ -214,7 +214,7 @@ export default function InboxPage() {
                                                         e.stopPropagation();
                                                         handleRemoveKeyword(kw);
                                                     }}
-                                                    src={isOffer ? "/assets/dashboard_icons/material-symbols_closegrey.svg" : "/assets/dashboard_icons/material-symbols_close.svg"}
+                                                    src="/assets/inbox-icons/x_remove.svg"
                                                     alt="Remove"
                                                     className="w-2.5 h-2.5"
                                                 />
@@ -227,7 +227,7 @@ export default function InboxPage() {
                             {/* Efficiency Tip */}
                             <div className="bg-emerald-50 rounded-xl p-4">
                                 <div className="flex items-center gap-1 mb-1">
-                                    <img src="/assets/dashboard_icons/si_shield-tip-fill.svg" alt="Tip" className="w-4 h-4" />
+                                    <img src="/assets/inbox-icons/efficiency.svg" alt="Tip" className="w-4 h-4" />
                                     <p className="text-xs font-semibold text-[#0be27d]">Efficiency Tip</p>
                                 </div>
                                 <p className="text-xs text-slate-600 leading-relaxed">
@@ -272,11 +272,11 @@ export default function InboxPage() {
                                                 <button className="px-4 py-1.5 bg-[#FEF2F2] text-[#EF4444] text-[10px] font-bold rounded-lg hover:bg-red-100 transition-colors">Delete</button>
                                             </div>
                                         ) : (
-                                            <div className="flex items-center gap-0">
-                                                <button className="p-0.5 hover:bg-slate-50 rounded-full transition-colors"><img src="/assets/dashboard_icons/favorite_border.svg" alt="Like" className="w-8 h-8" /></button>
-                                                <button className="p-0.5 hover:bg-slate-50 rounded-full transition-colors"><img src="/assets/dashboard_icons/reply.svg" alt="Reply" className="w-8 h-8" /></button>
-                                                <button className="p-0.5 hover:bg-slate-50 rounded-full transition-colors"><img src="/assets/dashboard_icons/visibility_off.svg" alt="Hide" className="w-8 h-8" /></button>
-                                                <button className="p-0.5 hover:bg-slate-50 rounded-full transition-colors"><img src="/assets/dashboard_icons/delete_outline.svg" alt="Delete" className="w-8 h-8" /></button>
+                                            <div className="flex items-center gap-4">
+                                                <button className="p-0.5 hover:bg-slate-50 rounded-full transition-colors"><img src="/assets/inbox-icons/gray_heart.svg" alt="Like" className="w-4 h-4" /></button>
+                                                <button className="p-0.5 hover:bg-slate-50 rounded-full transition-colors"><img src="/assets/inbox-icons/gray_share.svg" alt="Reply" className="w-4 h-4" /></button>
+                                                <button className="p-0.5 hover:bg-slate-50 rounded-full transition-colors"><img src="/assets/inbox-icons/gray_hide.svg" alt="Hide" className="w-4 h-4" /></button>
+                                                <button className="p-0.5 hover:bg-slate-50 rounded-full transition-colors"><img src="/assets/inbox-icons/gray_delete.svg" alt="Delete" className="w-4 h-4" /></button>
                                             </div>
                                         )}
                                     </div>
@@ -324,7 +324,7 @@ export default function InboxPage() {
                             <div>
                                 <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center gap-2 text-orange-500">
-                                        <img src="/assets/dashboard_icons/ic_round-pending-actions.svg" alt="Review Needed" className="w-5 h-5" />
+                                        <img src="/assets/inbox-icons/review.svg" alt="Review Needed" className="w-5 h-5" />
                                         <h3 className="text-sm font-bold">Review Needed</h3>
                                     </div>
                                     <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-600 text-xs font-bold flex items-center justify-center">12</span>
