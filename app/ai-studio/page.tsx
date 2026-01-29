@@ -3,41 +3,14 @@
 import { useState } from 'react';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import AIStudioToolbar from '@/components/ai-studio/AIStudioToolbar';
-import AIStudioControls from '@/components/ai-studio/AIStudioControls';
+import AIStudioImageGenerator from '@/components/ai-studio/AIStudioImageGenerator';
 import AIStudioContentArea from '@/components/ai-studio/AIStudioContentArea';
-import AIStudioQualityCheck from '@/components/ai-studio/AIStudioQualityCheck';
+import SocialPostPreviewModal from '@/components/modals/SocialPostPreviewModal';
 
 export default function AIStudioPage() {
-    const [activeTab, setActiveTab] = useState('Caption');
     const [draftName, setDraftName] = useState('');
-    const [topic, setTopic] = useState('');
-    const [tone, setTone] = useState('Professional');
     const [selectedPlatform, setSelectedPlatform] = useState('Instagram');
-
-    const handleSaveDraft = () => {
-        // TODO: Implement save draft logic
-        console.log('Saving draft:', draftName);
-    };
-
-    const handleSendToCalendar = () => {
-        // TODO: Implement send to calendar logic
-        console.log('Sending to calendar');
-    };
-
-    const handleGenerate = () => {
-        // TODO: Implement AI generation logic
-        console.log('Generating content');
-    };
-
-    const handleCopy = () => {
-        // TODO: Implement copy to clipboard logic
-        console.log('Copied to clipboard');
-    };
-
-    const handleRefresh = () => {
-        // TODO: Implement refresh logic
-        console.log('Refreshing content');
-    };
+    const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
     return (
         <DashboardLayout title="AI Studio">
@@ -49,42 +22,48 @@ export default function AIStudioPage() {
                     onDraftNameChange={setDraftName}
                     selectedPlatform={selectedPlatform}
                     onPlatformChange={setSelectedPlatform}
-                    onSaveDraft={handleSaveDraft}
-                    onSendToCalendar={handleSendToCalendar}
+                    onPreview={() => setIsPreviewOpen(true)}
                 />
 
-                <div className="flex-1 flex overflow-y-auto bg-[#F9FAFB] p-6 pr-0 gap-6 hide-scrollbar">
+                <div className="flex-1 flex overflow-hidden bg-[#F9FAFB] gap-6 p-6">
+                    
+                    {/* LEFT COLUMN - IMAGE GENERATOR */}
+                    <div className="w-[400px] flex flex-col bg-[#F9FAFB] relative transition-all duration-300 rounded-xl flex-shrink-0">
+                        <div className="flex-1 overflow-y-auto pb-24 hide-scrollbar">
+                           <AIStudioImageGenerator 
+                                onGenerateImage={() => console.log('Generate Image')}
+                                onUpload={() => console.log('Upload Image')}
+                           />
+                        </div>
 
-                    {/* LEFT COLUMN - MAIN CONTENT */}
-                    <div className="flex-1 flex flex-col">
-                        {/* Input Controls */}
-                        <AIStudioControls
-                            topic={topic}
-                            tone={tone}
-                            onTopicChange={setTopic}
-                            onToneChange={setTone}
-                            onGenerate={handleGenerate}
-                        />
-
-                        {/* Content Tabs & Output */}
-                        <AIStudioContentArea
-                            activeTab={activeTab}
-                            onTabChange={setActiveTab}
-                            onCopy={handleCopy}
-                            onRefresh={handleRefresh}
-                        />
+                        {/* Bottom Action Button - Floating */}
+                         <div className="absolute bottom-0 left-0 right-0 pt-4 bg-[#F9FAFB]">
+                            <button className="w-full py-3.5 bg-[#0be27d] hover:bg-[#09c46d] text-white rounded-xl font-bold text-sm tracking-wide flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#0be27d]/20 hover:shadow-[#0be27d]/30">
+                                <img src="/assets/dashboard_icons/generate.svg" alt="" className="w-5 h-5 brightness-0 invert" />
+                                Generate Content
+                            </button>
+                        </div>
                     </div>
 
-                    {/* RIGHT COLUMN - QUALITY CHECK SIDEBAR */}
-                    <AIStudioQualityCheck
-                        score={94}
-                        maxScore={100}
-                        scoreLabel="Grammar & Tone"
-                        scoreMessage='Matches your "Professional" brand voice perfectly.'
-                    />
+                    {/* RIGHT COLUMN - SOCIAL POST CONTENT */}
+                    <div className="flex-1 overflow-y-auto relative">
+                         {/* Left aligned content container */}
+                        <div className="w-full h-full">
+                            <AIStudioContentArea 
+                                onRegenerate={() => console.log('Regenerate Text')}
+                                onCopyHashtags={() => console.log('Copy Hashtags')}
+                                onAddHashtags={() => console.log('Add Hashtags')}
+                            />
+                        </div>
+                    </div>
 
                 </div>
             </div>
+            
+            <SocialPostPreviewModal 
+                isOpen={isPreviewOpen} 
+                onClose={() => setIsPreviewOpen(false)} 
+            />
         </DashboardLayout>
     );
 }
