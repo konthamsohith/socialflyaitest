@@ -156,7 +156,7 @@ export default function AnalyticsPage() {
                     setActivePreset={setActivePreset}
                 />
 
-                <div className="flex-1 max-w-7xl mx-auto w-full p-8 flex flex-col xl:flex-row gap-8 items-start">
+                <div className="flex-1 w-full p-8 flex flex-col xl:flex-row gap-8 items-start">
 
                     {/* LEFT COLUMN - MAIN CONTENT */}
                     <div className="flex-1 w-full space-y-6">
